@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Pink Flex Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff0f5;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .box {
+      color: white;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+    }
+
+    .box1 { background-color: #8B008B; }   /* Dark Magenta */
+    .box2 { background-color: #C71585; }   /* Medium Violet Red */
+    .box3 { background-color: #DB7093; }   /* Pale Violet Red */
+    .box4 { background-color: #FF69B4; }   /* Hot Pink */
+    .box5 { background-color: #FFB6C1; }   /* Light Pink */
+    .box6 { background-color: #FFE4E1; color: #333; }  /* Misty Rose */
+
+    /* Mobile view (default) - all boxes stacked */
+    .box {
+      height: 100px;
+      width: 100%;
+    }
+
+    /* Tablet view */
+    @media (min-width: 600px) {
+      .container {
+        gap: 15px;
+      }
+
+      .layer2, .layer3 {
+        display: flex;
+        gap: 10px;
+      }
+
+      .layer2 .box, .layer3 .box {
+        flex: 1;
+        height: 100px;
+      }
+
+      .box1, .box6 {
+        height: 120px;
+      }
+    }
+
+    /* Desktop view */
+    @media (min-width: 1024px) {
+      .container {
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .box1 {
+        height: 150px;
+      }
+
+      .layer2 {
+        display: flex;
+        gap: 10px;
+      }
+
+      .layer2 .box {
+        flex: 1;
+        height: 100px;
+      }
+
+      .layer3 {
+        display: flex;
+        gap: 10px;
+      }
+
+      .layer3 .box {
+        flex: 1;
+        height: 100px;
+      }
+
+      .box6 {
+        height: 120px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Layer 1 -->
+    <div class="box box1">Box 1</div>
+
+    <!-- Layer 2 -->
+    <div class="layer2">
+      <div class="box box2">Box 2</div>
+      <div class="box box3">Box 3</div>
+      <div class="box box4">Box 4</div>
+      <div class="box box5">Box 5</div>
+    </div>
+
+    <!-- Layer 3 -->
+    <div class="layer3">
+      <div class="box box4">Box 4</div>
+      <div class="box box5">Box 5</div>
+    </div>
+
+    <!-- Layer 4 -->
+    <div class="box box6">Box 6</div>
+
+  </div>
+
+</body>
+</html>
